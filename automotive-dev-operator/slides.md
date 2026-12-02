@@ -130,7 +130,9 @@ caib image flash quay.io/myorg/automotive-disk:demo \
 Use `--follow` for full logs. Add `--flash` to the build if you want to build and flash in one command.
 
 <!--
-Illustrative commands, not a live demo. Replace the registry path, provide a compatible manifest, configure registry access, and ensure the target mapping and Jumpstarter client are available. Use a caib release that matches the installed operator.
+Illustrative hardware commands, not an end-to-end verified demo. Replace the registry path, provide a compatible manifest, configure registry access, and ensure the target mapping and Jumpstarter client are available. Use a caib release that matches the installed operator.
+
+Verified build-only fallback: `caib image build-dev manifest.aib.yml --target qemu --arch arm64 --format qcow2 --push quay.io/myorg/automotive-qemu:demo` completed with the lab smoke manifest after removing its authentication block, and the QCOW2 artifact was verified in the registry. This does not verify the bootc build or a hardware flash.
 -->
 
 ---
