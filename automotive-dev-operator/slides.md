@@ -60,7 +60,7 @@ The operator’s Build API creates an `ImageBuild` from the `caib` request. The 
   </div>
   <div class="rounded-lg border-2 border-slate-400 p-5">
     <h3>Disk image</h3>
-    <p>Publish with <code>--push-disk</code> as an OCI artifact. This is the artifact the separate <code>caib image flash</code> command consumes.</p>
+    <p>Publish as an OCI artifact with <code>image build --push-disk</code> or <code>image build-dev --push</code>. This is what <code>caib image flash</code> consumes.</p>
   </div>
 </div>
 
@@ -106,31 +106,31 @@ This is workflow order, not a network diagram. The flash job uses Jumpstarter to
 
 # How `caib` finds the right board
 
-1. **Match the artifact to the hardware.** The example uses `j784s4evm`; the image must be built for that board and the configured flash procedure.
-2. **Resolve the exporter.** `--target` uses the operator’s target mapping. Use `--exporter` to supply a selector directly; `--flash-cmd` can override the configured flash command.
+1. **Match the artifact to the hardware.** The lab’s R-Car S4 boots the ARM64 EBBR image; the build target is `ebbr`, not the board’s `rcar_s4` label.
+2. **Resolve the exporter.** `--target` needs an operator target mapping. If there’s no mapping, pass `--exporter` with the board’s label selector.
 3. **Reserve the device.** Let `caib` request a lease, or pass `--lease` to reuse an existing one. A CI job that owns its lease can keep it for both flashing and testing.
 4. **Run the flash job.** It pulls the disk artifact and uses Jumpstarter to reach the exporter, which controls the attached board.
 
 ---
 
-# Build once, flash separately
+# Build and flash: R-Car S4 walkthrough
 
-Publish a disk artifact, then flash that same tag to a supported target. Use a dedicated lab board: **flashing overwrites its configured storage**.
+Publish an EBBR disk artifact, then flash it on a leased R-Car S4. **Flashing overwrites the board’s configured storage.**
 
 ```bash
-caib image build manifest.aib.yml \
-  --arch arm64 --target j784s4evm \
-  --push quay.io/myorg/automotive-os:demo \
-  --push-disk quay.io/myorg/automotive-disk:demo
+caib image build-dev manifest.aib.yml \
+  --arch arm64 --target ebbr --format simg \
+  --push quay.io/myorg/automotive-disk:demo
 
 caib image flash quay.io/myorg/automotive-disk:demo \
-  --target j784s4evm
+  --exporter 'target=rcar_s4,pool=open' \
+  --lease "$LEASE_ID" --follow
 ```
 
-Use `--follow` for full logs. Add `--flash` to the build if you want to build and flash in one command.
+**Verified on R-Car S4:** the artifact published to Quay, `caib` reported a successful flash, and serial reached a Linux login prompt.
 
 <!--
-Illustrative hardware commands, not an end-to-end verified demo. Replace the registry path, provide a compatible manifest, configure registry access, and ensure the target mapping and Jumpstarter client are available. Use a caib release that matches the installed operator.
+Replace the registry path and supply a compatible manifest, registry credentials, and a Jumpstarter lease for an approved test board. The lab Build API had no usable rcar_s4 target mapping, so this walkthrough passes the exporter selector explicitly.
 
 Verified build-only fallback: `caib image build-dev manifest.aib.yml --target qemu --arch arm64 --format qcow2 --push quay.io/myorg/automotive-qemu:demo` completed with the lab smoke manifest after removing its authentication block, and the QCOW2 artifact was verified in the registry. This does not verify the bootc build or a hardware flash.
 -->
@@ -150,7 +150,7 @@ caib workspace deploy my-app \
 ```
 
 <div class="mt-6 rounded-lg border-l-4 border-[#a16207] bg-[#fff4cf] p-4">
-  <strong>Before deploying:</strong> Verify the board has booted and SSH works. <code>workspace deploy</code> copies artifacts; start the app and check it separately. Rebuild and flash when the OS itself changes.
+  <strong>Verification:</strong> Workspace creation on the board’s lease reached Running. Artifact delivery was not verified on the lab’s older Build API. Use a CLI version that matches the operator, and verify SSH before deploying.
 </div>
 
 ---
