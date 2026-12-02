@@ -31,8 +31,8 @@ layoutClass: gap-x-10
 
 ### CentOS Automotive Suite Operator
 
-- Accepts build requests through `caib` and represents them as `ImageBuild` resources.
-- Runs automotive-image-builder and bootc workflows with Tekton on OpenShift.
+- Exposes a Build API. When `caib` submits a build request, the API creates an `ImageBuild` resource.
+- Builds the requested automotive OS image on OpenShift.
 - Produces OS images and disk artifacts that can be published to an OCI registry.
 
 ::right::
@@ -51,7 +51,7 @@ The operator does not replace Jumpstarter, and a successful build or flash is no
 
 # What the build produces
 
-`caib` submits an `ImageBuild`; Tekton runs the build on OpenShift. The manifest describes what goes into the OS. The target and architecture determine what the build needs to produce for the board.
+The operator’s Build API creates an `ImageBuild` from the `caib` request. The manifest describes what goes into the OS. The target and architecture determine what the build needs to produce for the board.
 
 <div class="grid grid-cols-2 gap-6 mt-8">
   <div class="rounded-lg border-2 border-slate-400 p-5">
@@ -70,22 +70,24 @@ Record the source revision, target, and artifact digest so a failed run can be r
 
 # From build artifact to leased hardware
 
-The image lives in an OCI registry. Jumpstarter provides access to the physical board when it’s time to flash.
+`caib` sends a build request to the operator’s API, which creates an `ImageBuild`. The resulting disk artifact goes to an OCI registry. Jumpstarter provides access to the board for flashing.
 
 <div class="mt-10 text-center">
 
-```mermaid {scale: 0.96}
-%%{init: {"themeVariables": {"lineColor": "#334155", "primaryBorderColor": "#334155"}, "flowchart": {"rankSpacing": 20}}}%%
+```mermaid {scale: 0.9}
+%%{init: {"themeVariables": {"lineColor": "#334155", "primaryBorderColor": "#334155"}, "flowchart": {"rankSpacing": 16}}}%%
 flowchart LR
     accTitle: Automotive image build and flash workflow
-    Request@{ icon: "mdi:console", label: "caib build request", h: 40 }
-    Build@{ icon: "simple-icons:tekton", label: "Tekton build", h: 40 }
+    accDescr: caib calls the operator Build API, which creates an ImageBuild. The resulting disk artifact is published to an OCI registry and flashed to a leased board through a Jumpstarter exporter.
+    Request@{ icon: "mdi:console", label: "caib", h: 40 }
+    API@{ icon: "mdi:api", label: "Operator Build API", h: 40 }
+    Build@{ icon: "mdi:file-document-outline", label: "ImageBuild", h: 40 }
     Registry@{ icon: "mdi:package-variant-closed", label: "OCI disk artifact", h: 40 }
     Flash@{ icon: "mdi:flash-outline", label: "Flash job", h: 40 }
     Exporter@{ icon: "jumpstarter:icon", label: "Jumpstarter exporter", h: 40 }
     Board@{ icon: "mdi:developer-board", label: "Leased board", h: 40 }
 
-    Request --> Build --> Registry --> Flash --> Exporter --> Board
+    Request --> API --> Build --> Registry --> Flash --> Exporter --> Board
     linkStyle default stroke-width:2px
 ```
 
