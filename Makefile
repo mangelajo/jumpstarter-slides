@@ -1,9 +1,10 @@
 .DEFAULT_GOAL := help
 .PHONY: help install clean sync-partner-images dev-community dev-redhat-hyundai dev-roadmap-2026-q4 dev-deployment build-community build-redhat-hyundai build-roadmap-2026-q4 build-deployment build-pages export-community export-redhat-hyundai export-roadmap-2026-q4 export-deployment
+.PHONY: dev-automotive-dev-operator build-automotive-dev-operator export-automotive-dev-operator
 
 SLIDEV := ./node_modules/.bin/slidev
 CLOUDFLARE ?= false
-DECKS := community deployment roadmap-2026-q4 redhat-hyundai
+DECKS := community deployment roadmap-2026-q4 redhat-hyundai automotive-dev-operator
 PAGES_DIR := site
 # Project Pages base, e.g. /jumpstarter-slides/ — must end with /
 BASE ?= /
@@ -56,6 +57,15 @@ build-roadmap-2026-q4: node_modules ## Build roadmap 2026 Q4 deck to dist/
 build-deployment: node_modules ## Build deployment deck to dist/
 	$(SLIDEV) build deployment/slides.md
 
+dev-automotive-dev-operator: node_modules ## Start the Automotive Suite Operator deck
+	$(SLIDEV) automotive-dev-operator/slides.md --open
+
+build-automotive-dev-operator: node_modules ## Build the Automotive Suite Operator deck
+	$(SLIDEV) build automotive-dev-operator/slides.md
+
+export-automotive-dev-operator: node_modules ## Export the Automotive Suite Operator deck to PDF
+	$(SLIDEV) export automotive-dev-operator/slides.md
+
 # Partner decks keep logos in public/images/; symlink shared assets so /images/foo works.
 sync-partner-images:
 	@for f in common/images/*; do \
@@ -70,7 +80,7 @@ build-pages: node_modules sync-partner-images ## Build all decks into site/ for 
 	mkdir -p $(PAGES_DIR)/images
 	cp pages/index.html $(PAGES_DIR)/index.html
 	cp common/images/jumpstarter-logo.svg common/images/jumpstarter-icon.png $(PAGES_DIR)/images/
-	@for deck in $(DECKS); do \
+	@set -e; for deck in $(DECKS); do \
 		out="$(CURDIR)/$(PAGES_DIR)/$$deck"; \
 		echo "Building $$deck → $$out (base $(BASE)$$deck/)"; \
 		$(SLIDEV) build $$deck/slides.md \
@@ -92,4 +102,4 @@ export-deployment: node_modules ## Export deployment deck to PDF
 	$(SLIDEV) export deployment/slides.md
 
 clean: ## Remove dist/, site/, and node_modules/
-	rm -rf dist site node_modules community/dist redhat-hyundai/dist roadmap-2026-q4/dist deployment/dist
+	rm -rf dist site node_modules $(addsuffix /dist,$(DECKS))

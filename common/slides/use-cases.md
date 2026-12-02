@@ -4,32 +4,42 @@ layout: default
 
 # How Can I Use This?
 
-<div class="grid grid-cols-2 gap-12 mt-8">
+<div class="grid grid-cols-[1fr_2fr] gap-6 mt-6 text-center">
 
-<div>
-  <h3 class="text-xl font-bold mb-4 text-blue-400">Local</h3>
+<div class="min-w-0 rounded-xl border border-slate-500/25 pt-3 pb-2">
+  <h3 class="text-xl font-bold">Local</h3>
 
-```mermaid {scale: 0.8}
-graph TD
-    Dev[Developer] --> CLI[Jumpstarter CLI]
-    CLI --> DUT[Device Under Test]
+```mermaid {scale: 0.7}
+%%{init: {"flowchart": {"rankSpacing": 24}}}%%
+flowchart TD
+    accTitle: Local Jumpstarter setup
+    Dev@{ icon: "mdi:account-outline", label: "Developer", h: 40 }
+    CLI@{ icon: "jumpstarter:icon", label: "Jumpstarter CLI", h: 40 }
+    DUT@{ icon: "mdi:developer-board", label: "Device under test", h: 40 }
+
+    Dev --> CLI <--> DUT
 ```
 
 </div>
 
-<div>
-  <h3 class="text-xl font-bold mb-4 text-green-400">Distributed</h3>
+<div class="min-w-0 rounded-xl border border-slate-500/25 pt-3 pb-2">
+  <h3 class="text-xl font-bold">Distributed</h3>
 
 ```mermaid {scale: 0.7}
-graph TD
-    Dev[Developers] --> SVC[Jumpstarter Service]
-    CI[CI/CD Pipelines] --> SVC
-    SVC --> E1[Exporter]
-    SVC --> E2[Exporter]
-    SVC --> E3[Exporter]
-    E1 --> D1[Device]
-    E2 --> D2[Device]
-    E3 --> D3[Device]
+%%{init: {"flowchart": {"rankSpacing": 18, "nodeSpacing": 56}}}%%
+flowchart TD
+    accTitle: Distributed Jumpstarter setup
+    Dev@{ icon: "mdi:account-group-outline", label: "Developers", h: 36 }
+    CI@{ icon: "mdi:source-branch-sync", label: "CI/CD pipelines", h: 36 }
+    SVC@{ icon: "logos:kubernetes", label: "Jumpstarter Service", h: 36 }
+    E1@{ icon: "jumpstarter:icon", label: "Exporter", h: 36 }
+    E2@{ icon: "jumpstarter:icon", label: "Exporter", h: 36 }
+    D1@{ icon: "mdi:developer-board", label: "Device", h: 36 }
+    D2@{ icon: "mdi:server", label: "Device", h: 36 }
+
+    Dev & CI <--> SVC
+    SVC <--> E1 <--> D1
+    SVC <--> E2 <--> D2
 ```
 
 </div>
@@ -42,32 +52,69 @@ layout: default
 
 # Example Use Cases
 
-<div class="grid grid-cols-4 gap-4 mt-8 text-center text-sm">
+<div class="grid grid-cols-4 gap-4 mt-6 text-center">
 
-<div class="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
-  <h3 class="font-bold mb-2">Local Dev</h3>
-  <p class="opacity-70">Developer + CLI + QEMU</p>
+<div class="min-w-0 rounded-xl bg-blue-500/10 border border-blue-500/25 pt-3 pb-2">
+  <h3 class="text-xl font-bold">Local Dev</h3>
+
+```mermaid {scale: 0.7}
+%%{init: {"flowchart": {"rankSpacing": 18}}}%%
+flowchart TD
+    accTitle: Local development with QEMU
+    Dev@{ icon: "mdi:account-outline", label: "Developer", h: 36 }
+    CLI@{ icon: "jumpstarter:icon", label: "Jumpstarter CLI", h: 36 }
+    QEMU@{ icon: "simple-icons:qemu", label: "QEMU (virtual DUT)", h: 36 }
+
+    Dev --> CLI <--> QEMU
+```
 </div>
 
-<div class="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
-  <h3 class="font-bold mb-2">Remote Dev</h3>
-  <p class="opacity-70">Developer + Service + Exporter + DUT</p>
+<div class="min-w-0 rounded-xl bg-green-500/10 border border-green-500/25 pt-3 pb-2">
+  <h3 class="text-xl font-bold">Remote Dev</h3>
+
+```mermaid {scale: 0.7}
+%%{init: {"flowchart": {"rankSpacing": 18}}}%%
+flowchart TD
+    accTitle: Remote development with a shared lab
+    Dev@{ icon: "mdi:account-outline", label: "Developer", h: 36 }
+    SVC@{ icon: "logos:kubernetes", label: "Jumpstarter Service", h: 36 }
+    EXP@{ icon: "jumpstarter:icon", label: "Exporter", h: 36 }
+    DUT@{ icon: "mdi:developer-board", label: "Device under test", h: 36 }
+
+    Dev <--> SVC <--> EXP <--> DUT
+```
 </div>
 
-<div class="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
-  <h3 class="font-bold mb-2">Remote CI</h3>
-  <p class="opacity-70">CI Pipeline + Service + Exporter + DUT</p>
+<div class="min-w-0 rounded-xl bg-purple-500/10 border border-purple-500/25 pt-3 pb-2">
+  <h3 class="text-xl font-bold">Remote CI</h3>
+
+```mermaid {scale: 0.7}
+%%{init: {"flowchart": {"rankSpacing": 18}}}%%
+flowchart TD
+    accTitle: Remote CI with a shared lab
+    CI@{ icon: "simple-icons:tekton", label: "CI pipeline", h: 36 }
+    SVC@{ icon: "logos:kubernetes", label: "Jumpstarter Service", h: 36 }
+    EXP@{ icon: "jumpstarter:icon", label: "Exporter", h: 36 }
+    DUT@{ icon: "mdi:developer-board", label: "Device under test", h: 36 }
+
+    CI <--> SVC <--> EXP <--> DUT
+```
 </div>
 
-<div class="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-  <h3 class="font-bold mb-2">Local CI</h3>
-  <p class="opacity-70">CI Pipeline + Runner + DUT</p>
+<div class="min-w-0 rounded-xl bg-amber-500/10 border border-amber-500/25 pt-3 pb-2">
+  <h3 class="text-xl font-bold">Local CI</h3>
+
+```mermaid {scale: 0.7}
+%%{init: {"flowchart": {"rankSpacing": 18}}}%%
+flowchart TD
+    accTitle: Local CI with a device attached to the runner
+    CI@{ icon: "logos:gitlab-icon", label: "CI pipeline", h: 36 }
+    Runner@{ icon: "mdi:server", label: "Runner", h: 36 }
+    EXP@{ icon: "jumpstarter:icon", label: "Local exporter", h: 36 }
+    DUT@{ icon: "mdi:developer-board", label: "Device under test", h: 36 }
+
+    CI --> Runner <--> EXP <--> DUT
+```
 </div>
 
-</div>
-
-<div class="flex justify-center gap-6 mt-8">
-  <img src="/images/raspberry-pi.png" class="h-36 rounded-lg" />
-  <img src="/images/nvidia-jetson.png" class="h-36 rounded-lg" />
-  <img src="/images/rcar-board.png" class="h-36 rounded-lg" />
 </div>

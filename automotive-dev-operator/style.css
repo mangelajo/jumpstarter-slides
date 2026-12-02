@@ -1,0 +1,10 @@
+/* The default theme fades the first paragraph after a heading. Keep it readable on projectors. */
+.slidev-layout h1 + p {
+  opacity: 1;
+}
+
+.slidev-layout .slidev-code {
+  --slidev-code-font-size: 1rem;
+  --slidev-code-line-height: 1.4;
+  border: 1px solid #94a3b8;
+}
