@@ -175,16 +175,11 @@ caib image flash quay.io/myorg/automotive-disk:demo \
 `--follow` streams the flash job log. Add `--flash` to the build command to build and flash in one step.
 
 <!--
-**Flash the artifact from slide 4.** With a configured Jumpstarter client, list the matching boards and choose one approved for overwriting. Use its exporter name when prompted.
+**Flash the artifact from slide 4.** Use a selector for boards approved for overwriting. Jumpstarter assigns a matching R-Car S4 from the open pool.
 
 ```bash
 SELECTOR='target=rcar_s4,pool=open'
-jmp get exporters -l "$SELECTOR" --with status,leases
-```
-
-```bash
-read -r -p 'Exporter name: ' BOARD
-LEASE_ID=$(jmp create lease --name "$BOARD" --duration 30m -o name)
+LEASE_ID=$(jmp create lease -l "$SELECTOR" --duration 30m -o name)
 ```
 
 Once the lease is active, flash the same disk tag. `--exporter` supplies the selector to the operator; `--lease` tells the job to reuse the reservation on that board. Keep the lease for the boot check.
