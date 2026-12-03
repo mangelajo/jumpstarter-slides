@@ -179,6 +179,7 @@ caib image flash quay.io/myorg/automotive-disk:demo \
 
 ```bash
 SELECTOR='target=rcar_s4,pool=open'
+jmp get exporters -l "$SELECTOR" --with status,leases
 LEASE_ID=$(jmp create lease -l "$SELECTOR" --duration 30m -o name)
 ```
 
