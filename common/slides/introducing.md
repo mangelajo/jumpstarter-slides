@@ -30,7 +30,7 @@ Jumpstarter is a cloud native Hardware-in-the-Loop testing framework for buildin
 
 1. **Provides a secure framework** for abstracting hardware interfaces.
 2. **Enables on-demand hardware access** for developers and automated systems.
-3. **Manages test benches** using cloud native tools such as Kubernetes and GitOps.
+3. **Manages your lab** using cloud native tools such as Kubernetes and GitOps.
 
 </v-clicks>
 
@@ -39,7 +39,7 @@ Jumpstarter is a cloud native Hardware-in-the-Loop testing framework for buildin
 <!--
 - Abstract hardware interfaces
 - On-demand access
-- GitOps benches
+- Manage your lab
 -->
 
 ---
