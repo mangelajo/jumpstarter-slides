@@ -82,7 +82,7 @@ image:
   image_size: 8 GiB
 ```
 
-**Example 2 — prepare for app deployment.** For an SSH-enabled variant, replace the `content` section above with this one. Provision demo login access separately; enabling the service alone does not grant access.
+**Example 2 — prepare for app deployment.** Replace `content` in `manifest.aib.yml` with the section below and add `auth` at the top level. This authorizes the presenter’s key for SSH as `root`. For your own board, substitute your public key before building.
 
 ```yaml
 content:
@@ -92,6 +92,12 @@ content:
   systemd:
     enabled_services:
       - sshd.service
+auth:
+  root_ssh_keys:
+    - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKep2IvsVMDKnJPtIdGCVztc/dEw78SxI4qL6fASSCLzEE/r4P6z22SXgCk/j4QUPYbugoRiZZUHZUMdJva8NBg= ssh-general-notification@secretive.majopela-mac.local
+  sshd_config:
+    PermitRootLogin: true
+    PasswordAuthentication: false
 ```
 -->
 
