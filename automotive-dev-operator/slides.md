@@ -203,7 +203,7 @@ caib workspace deploy my-app \
 ```
 
 <div class="mt-6 rounded-lg border-l-4 border-[#a16207] bg-[#fff4cf] p-4">
-  <strong>Before you deploy:</strong> confirm the board booted and SSH works. The workspace must be linked to an active lease, and the CLI should match the operator version. Start the app and check it separately.
+  <strong>Before you deploy:</strong> the board must be booted and SSH must work.
 </div>
 
 ---
