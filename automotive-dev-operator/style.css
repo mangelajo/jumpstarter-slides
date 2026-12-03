@@ -10,10 +10,9 @@
 }
 
 .slidev-note.prose pre {
-  background-color: #1e293b;
-  color: #f8fafc;
+  background-color: #f1f5f9;
 }
 
 .slidev-note.prose pre code {
-  color: inherit;
+  color: #0f172a !important;
 }
