@@ -153,7 +153,7 @@ Point to the two ends of the diagram: the output here is a disk in Quay. No boar
 
 1. **Match the artifact to the hardware.** The build target and the board’s label can differ: an R-Car S4 boots the ARM64 `ebbr` image, even though its exporter label is `rcar_s4`.
 2. **Resolve the exporter.** `--target` needs an operator target mapping. If there’s no mapping, pass `--exporter` with the board’s label selector.
-3. **Reserve the device.** Let `caib` request a lease, or pass `--lease` to reuse an existing one. A CI job that owns its lease can keep it for both flashing and testing.
+3. **Reserve the device.** Let the flash job request a lease. For CI that needs the same board after flashing, use a CLI that supports reusing an existing lease.
 4. **Run the flash job.** It pulls the disk artifact and uses Jumpstarter to reach the exporter, which controls the attached board.
 
 ---
@@ -165,28 +165,39 @@ Publish an EBBR disk artifact, then flash it on a leased R-Car S4. **Flashing ov
 ```bash
 caib image build-dev manifest.aib.yml \
   --arch arm64 --target ebbr --format simg \
-  --push quay.io/myorg/automotive-disk:demo
+  --push quay.io/mangelajo/automotive-disk:demo
 
-caib image flash quay.io/myorg/automotive-disk:demo \
+caib image flash quay.io/mangelajo/automotive-disk:demo \
+  --client "$HOME/.config/jumpstarter/clients/majopela.yaml" \
   --exporter 'target=rcar_s4,pool=open' \
-  --lease "$LEASE_ID" --follow
+  --lease 01:00:00 --follow
 ```
 
-`--follow` streams the flash job log. Add `--flash` to the build command to build and flash in one step.
+Check `caib image flash --help`: this example uses the CLI where `--lease` means **duration (HH:MM:SS)**.
 
 <!--
 **Flash the artifact from slide 4.** Use a selector for boards approved for overwriting. Jumpstarter assigns a matching R-Car S4 from the open pool.
 
 ```bash
 SELECTOR='target=rcar_s4,pool=open'
-jmp get exporters -l "$SELECTOR" --with status,leases
-LEASE_ID=$(jmp create lease -l "$SELECTOR" --duration 30m -o name)
+CLIENT="$HOME/.config/jumpstarter/clients/majopela.yaml"
+jmp get exporters --client-config "$CLIENT" -l "$SELECTOR" --with status,leases
+caib image flash --help
 ```
 
-Once the lease is active, flash the same disk tag. `--exporter` supplies the selector to the operator; `--lease` tells the job to reuse the reservation on that board. Keep the lease for the boot check.
+**If `--lease` says “device lease duration”:** flash the tag built on slide 4. The job requests its own board; skip `jmp create lease`. Supply the client file and exporter selector explicitly. `--target rcar_s4` works only if the operator maps that target.
 
 ```bash
-caib image flash "$DISK" --exporter "$SELECTOR" --lease "${LEASE_ID:?Set an active lease ID}" --follow
+caib image flash "$DISK" --client "$CLIENT" --exporter "$SELECTOR" \
+  --lease 01:00:00 --follow
+```
+
+**If `--lease` says “existing Jumpstarter lease name”:** use this path instead to keep the same board for the workspace and serial examples. Set `CLIENT` to your own Jumpstarter config if presenting elsewhere.
+
+```bash
+LEASE_ID=$(jmp create lease --client-config "$CLIENT" -l "$SELECTOR" --duration 30m -o name)
+caib image flash "$DISK" --client "$CLIENT" --exporter "$SELECTOR" \
+  --lease "${LEASE_ID:?Set an active lease ID}" --follow
 ```
 -->
 
@@ -194,7 +205,7 @@ caib image flash "$DISK" --exporter "$SELECTOR" --lease "${LEASE_ID:?Set an acti
 
 # Deploy an app without reflashing the OS
 
-Once the base OS is on the board, link a cross-compilation workspace to an **active** Jumpstarter lease. Build in the workspace and copy just the changed artifacts over SSH through Jumpstarter.
+With workspace support in the CLI and operator, reuse the **active lease from the existing-lease example**. Build in the workspace and copy changed artifacts to that board over SSH through Jumpstarter.
 
 ```bash
 caib workspace create my-app --arch arm64 --lease "$LEASE_ID"
@@ -230,7 +241,7 @@ caib workspace deploy my-app \
 The operator builds the image, Jumpstarter provides hardware access, and **your test suite decides whether it passes**.
 
 <!--
-**Show the boot independently of the flash log.** On the R-Car exporter, open the serial stream first. In a second terminal with the same lease ID, power on the board. Look for the login prompt, then stop the serial stream with Ctrl-C.
+**Boot check for the existing-lease path.** These commands use the lease you kept on the flashed board. The duration-only path does not give you this `LEASE_ID`. Open the serial stream first. In a second terminal with the same lease ID and client, power on the board. Look for the login prompt, then stop the serial stream with Ctrl-C.
 
 ```bash
 jmp shell --lease "$LEASE_ID" -- j serial pipe
