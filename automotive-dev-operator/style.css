@@ -8,3 +8,12 @@
   --slidev-code-line-height: 1.4;
   border: 1px solid #94a3b8;
 }
+
+.slidev-note.prose pre {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+.slidev-note.prose pre code {
+  color: inherit;
+}
