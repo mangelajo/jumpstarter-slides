@@ -64,6 +64,8 @@ Commands:
 </div>
 
 <!--
-- Request lease
-- Explore commands
+- Match labels
+- Local socket
+- Hardware commands
+- Local shell
 -->

@@ -25,8 +25,11 @@ Run with: `jmp shell -l board=rcar-s4 -- python example.py`
 </div>
 
 <!--
+- Open client
 - Flash image
-- Capture snapshots
+- Power on
+- Save snapshots
+- Run inside lease
 -->
 
 ---
@@ -59,8 +62,9 @@ class TestExample(JumpstarterTest):
 ```
 
 <!--
-- Watch serial
-- Check login
+- Serial login
+- Compare screenshot
+- Check GPU device
 -->
 
 ---
@@ -112,6 +116,11 @@ export:
 </div>
 
 <!--
-- Declare interfaces
-- Configure drivers
+- Versioned API
+- Exporter identity
+- Endpoint token
+- Switch SD card
+- SNMP power
+- PySerial connection
+- Stream video
 -->

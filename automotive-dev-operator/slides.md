@@ -21,8 +21,9 @@ mdc: true
 </div>
 
 <!--
-- Build images
-- Test hardware
+- Build on OpenShift
+- Flash leased board
+- Test boot
 -->
 
 ---
@@ -49,8 +50,12 @@ layoutClass: gap-x-10
 - Lets a test suite use those same interfaces for hardware-in-the-loop checks.
 
 <!--
-- Operator builds
-- Jumpstarter connects
+- Create ImageBuild
+- Build on OpenShift
+- Publish OCI artifacts
+- Lease matching board
+- Control exporter drivers
+- Run hardware checks
 -->
 
 ---
@@ -73,8 +78,14 @@ The operator’s Build API creates an `ImageBuild` from the `caib` request. The 
 Record the source revision, target, and artifact digest so a failed run can be reproduced against the same input.
 
 <!--
+- Create ImageBuild
 - Manifest contents
-- Disk versus container
+- Target and architecture
+- Publish bootc container
+- Publish flashable disk
+- Record source revision
+- Record target
+- Record digest
 
 <details><summary>Demo reference</summary>
 
@@ -147,8 +158,13 @@ flowchart LR
 </div>
 
 <!--
-- ImageBuild resource
-- Registry handoff
+- Submit caib request
+- Operator Build API
+- Create ImageBuild
+- Publish OCI disk
+- Flash job pulls
+- Exporter controls hardware
+- Lease grants access
 
 <details><summary>Demo reference</summary>
 
@@ -177,8 +193,10 @@ Point to the two ends of the diagram: the output here is a disk in Quay. No boar
 4. **Run the flash job.** It pulls the disk artifact and uses Jumpstarter to reach the exporter, which controls the attached board.
 
 <!--
-- Match labels
-- Reserve board
+- Match EBBR artifact
+- Resolve exporter
+- Reserve device
+- Run flash job
 -->
 
 ---
@@ -201,7 +219,11 @@ jmp get exporters --client-config "$CLIENT" -l "$SELECTOR" --with status,leases
 ```
 
 <!--
-- Publish disk
+- SSH-enabled manifest
+- Choose disk tag
+- Build ARM64 SIMG
+- Select R-Car pool
+- Choose client
 - List exporters
 -->
 
@@ -221,8 +243,12 @@ caib image flash "$DISK" --client "$CLIENT" --exporter "$SELECTOR" \
 - Wait for `Flash completed successfully!` before powering the board back on.
 
 <!--
-- Flash storage
+- Storage overwrite
+- One-hour lease
+- Follow flash logs
 - Copy lease ID
+- Watch SIMG stream
+- Wait for completion
 
 <details><summary>Demo reference</summary>
 
@@ -258,8 +284,14 @@ j power on & j serial console
 Watch for **U-Boot → Automotive Stream Distribution 10 → `localhost login:`**. Press **Ctrl+B three times** to return to the Jumpstarter shell.
 
 <!--
-- Reuse lease
-- Watch serial
+- Paste lease ID
+- Enter Jumpstarter shell
+- Power on
+- Open serial console
+- Watch U-Boot
+- Identify OS
+- Await login
+- Exit console
 -->
 
 ---
@@ -284,8 +316,13 @@ j ssh cat /proc/cpuinfo
 Point out `aarch64` and `PREEMPT_RT` in the kernel banner, and processors `0` through `7` in the CPU listing.
 
 <!--
-- Open SSH
+- Interactive SSH
 - Inspect CPU
+- Exit session
+- Query kernel
+- Spot aarch64
+- Identify PREEMPT_RT
+- Count eight processors
 -->
 
 ---
@@ -311,7 +348,12 @@ jmp delete lease --client-config "$CLIENT" "$LEASE_ID"
 ```
 
 <!--
-- Mount root
+- Create mountpoint
+- Mount remote root
+- Browse filesystem
+- Inspect var
+- Unmount filesystem
+- Exit Jumpstarter shell
 - Release lease
 -->
 
@@ -334,8 +376,13 @@ caib workspace deploy my-app \
 </div>
 
 <!--
-- Reuse workspace
-- Copy app
+- Check workspace support
+- Reuse active lease
+- Create ARM64 workspace
+- Build application
+- Deploy changed artifact
+- Confirm board boot
+- Check SSH
 -->
 
 ---
@@ -360,9 +407,16 @@ caib workspace deploy my-app \
 The operator builds the image, Jumpstarter provides hardware access, and **your test suite decides whether it passes**.
 
 <!--
-- Flash status
-- Boot prompt
-- SSH response
+- Set flash timeout
+- Save flash log
+- Record image digest
+- Record target
+- Watch boot marker
+- Check SSH service
+- Separate failure stages
+- Save serial logs
+- Release lease
+- Evaluate test results
 -->
 
 ---
@@ -381,6 +435,10 @@ Build an image → flash the board → capture a boot result.
 </div>
 
 <!--
-- Choose one board
-- Try one image
+- Build image
+- Flash board
+- Capture boot result
+- Operator source
+- caib reference
+- Jumpstarter docs
 -->

@@ -75,8 +75,12 @@ layout: default
 </div>
 
 <!--
-- Scarce boards
-- Scattered hardware
+- Scattered benches
+- Scarce hardware
+- Fragmented setups
+- Idle boards
+- Mismatched interfaces
+- Scaling limits
 -->
 
 ---
@@ -107,6 +111,8 @@ layout: center
 </div>
 
 <!--
-- Borrow CI practices
-- Test earlier
+- CI pipelines
+- Standard DevOps
+- Expected tests
+- Shift left
 -->

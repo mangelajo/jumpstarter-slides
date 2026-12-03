@@ -33,8 +33,10 @@ layout: default
 </div>
 
 <!--
-- Export hardware
-- Lease access
+- Driver interfaces
+- Client packages
+- Exporter processes
+- Device leases
 -->
 
 ---
@@ -67,8 +69,9 @@ layout: default
 </div>
 
 <!--
-- Single replies
-- Streaming data
+- Unary calls
+- Server streams
+- Bidirectional streams
 -->
 
 ---
@@ -103,5 +106,7 @@ layout: default
 
 <!--
 - Extend drivers
-- Remote access
+- Access without SSH
+- Integrate CI
+- Manage with GitOps
 -->

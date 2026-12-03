@@ -96,9 +96,13 @@ layout: default
 </div>
 
 <!--
-- Compare modes
-- Deploy service
-- Connect exporters
+- Operation modes
+- Shared lab
+- Service deployment
+- ArgoCD GitOps
+- Exporter hosts
+- Install client
+- Community links
 -->
 
 ---
@@ -231,8 +235,13 @@ flowchart LR
 <p class="text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/introduction/service.html">Service</a> · <a href="https://jumpstarter.dev/main/getting-started/guides/setup/distributed-mode.html">Distributed mode</a></p>
 
 <!--
-- Controller grants leases
-- Router tunnels traffic
+- Controller coordinates
+- Router tunnels
+- Share leases
+- Match labels
+- Authorize access
+- Traverse NAT
+- Share with CI
 -->
 
 ---
@@ -281,9 +290,17 @@ Distributed mode needs working clients, a **service**, the **exporter fleet**, a
 </div>
 
 <!--
-- Run service
-- Manage exporters
-- Monitor health
+- Deploy service
+- Choose cluster
+- Install operator
+- Sync with ArgoCD
+- Manage exporter hosts
+- Track lab config
+- SSH then FlightCTL
+- Monitor lab health
+- Collect metrics
+- Smoke-test devices
+- Check upgrades
 -->
 
 ---
@@ -305,7 +322,9 @@ Cluster services run in ROSA, us-east.
 
 <!--
 - Sixty devices
-- Live migration
+- BOS to RDU
+- Migrate live
+- ROSA services
 -->
 
 ---
@@ -360,8 +379,20 @@ layout: default
 </div>
 
 <!--
-- Compare installs
-- Operator benefits
+- Production operator
+- DNS and ingress
+- OIDC integration
+- Metrics and tracing
+- Automatic certificates
+- Declarative GitOps
+- Production readiness
+- Local development cluster
+- Create test cluster
+- Experimental appliance
+- CentOS bootc image
+- Single-node lab
+- MicroShift runtime
+- Bundled operator
 -->
 
 ---
@@ -450,8 +481,14 @@ flowchart LR
 <p class="text-xs opacity-60">Source: <a href="https://jumpstarter.dev/main/getting-started/installation/service/production.html">Production installation</a></p>
 
 <!--
-- Declare desired state
-- Operator reconciles
+- Production availability
+- OIDC integration
+- Telemetry collection
+- Certificate management
+- OLM updates
+- Reconcile resources
+- Report conditions
+- GitOps upgrades
 -->
 
 ---
@@ -503,8 +540,14 @@ class: text-sm
   * **Release yaml** https://github.com/jumpstarter-dev/jumpstarter/releases/download/v0.9.0/operator-installer.yaml
 
 <!--
-- Prepare DNS
-- Install operator
+- Prepare cluster
+- Configure DNS
+- Prepare ingress
+- Install cert-manager
+- OpenShift catalog
+- OLM subscription
+- Kubernetes OperatorHub
+- Release manifest
 -->
 
 ---
@@ -575,7 +618,8 @@ spec:
 
 <!--
 - Create namespace
-- Apply resource
+- Apply Jumpstarter resource
+- Routes versus ingress
 -->
 
 ---
@@ -612,8 +656,15 @@ flowchart LR
 </div>
 
 <!--
-- Commit manifests
+- Commit desired state
 - ArgoCD syncs
+- Install operator
+- Apply Jumpstarter CR
+- Configure identity
+- Reconcile controller
+- Deploy router
+- Collect metrics
+- Issue certificates
 -->
 
 
@@ -652,9 +703,14 @@ Jumpstarter is very minimalistic in terms of networking requirements for clients
 <div class="absolute bottom-4 left-14 text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/getting-started/installation/service/production.html">Production networking</a> · <a href="https://jumpstarter.dev/main/introduction/service.html">Service/router architecture</a></div>
 
 <!--
-- Resolve DNS
-- Route HTTP/2
-- Terminate TLS
+- Controller API
+- Router tunnels
+- Login endpoint
+- DNS records
+- Preserve HTTP/2
+- TLS passthrough
+- Edge termination
+- Lab reachability
 -->
 
 ---
@@ -702,8 +758,15 @@ Clients and exporters use TLS to authenticate the controller, router and telemet
 <p class="text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/getting-started/configuration/authentication.html">Authentication</a> · <a href="https://jumpstarter.dev/main/getting-started/configuration/files.html">Client config</a> · <a href="https://jumpstarter.dev/main/getting-started/installation/service/production.html#cert-manager">cert-manager integration</a></p>
 
 <!--
-- Authenticate clients
-- Authorize access
+- Internal tokens
+- External OIDC
+- Provider trust
+- Exporter policies
+- Verify TLS endpoints
+- Configure cert-manager
+- Self-signed CA
+- External issuer
+- ACME issuer
 -->
 
 ---
@@ -749,8 +812,13 @@ Direct: hooks run at exporter startup/shutdown, **not per connection**.
 <p class="text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/introduction/exporters.html">Exporters</a> · <a href="https://jumpstarter.dev/main/introduction/hooks.html">Hooks</a> · <a href="https://jumpstarter.dev/main/getting-started/configuration/files.html">Service/Quadlet configuration</a> · <a href="https://jumpstarter.dev/main/getting-started/guides/setup/direct-mode.html">Direct lifecycle</a></p>
 
 <!--
-- Place hosts nearby
-- Connect boards
+- Linux exporter host
+- One per board
+- Systemd Quadlet
+- Bench reset hooks
+- Setup before access
+- Cleanup before release
+- Direct lifecycle
 -->
 
 ---
@@ -796,8 +864,14 @@ flowchart LR
 </div>
 
 <!--
-- Track configuration
-- Deploy via SSH
+- Commit device configs
+- Render templates
+- Decrypt secrets
+- Run lab-config
+- Apply cluster resources
+- Configure via SSH
+- Start exporters
+- Reach devices
 -->
 
 
@@ -844,8 +918,14 @@ flowchart LR
 </div>
 
 <!--
-- Manage fleets
-- Roll out updates
+- Git configuration
+- Render templates
+- Decrypt secrets
+- Run lab-config
+- Apply cluster resources
+- FlightCTL rollout
+- Update exporter hosts
+- Start exporters
 -->
 
 ---
@@ -882,9 +962,13 @@ jmp version
 <p class="text-xs opacity-60">Source: <a href="https://jumpstarter.dev/main/getting-started/installation/packages.html">Package installation</a> — release and main package indexes are separate; choose a compatible client/service version.</p>
 
 <!--
-- Create environment
-- Install CLI
+- Create virtualenv
+- Install via pip
 - Check version
+- One-line installer
+- Self-update client
+- Choose release channel
+- Match service version
 -->
 
 ---

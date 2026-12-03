@@ -37,8 +37,9 @@ Jumpstarter is a cloud native Hardware-in-the-Loop testing framework for buildin
 </div>
 
 <!--
-- Secure access
-- Shared devices
+- Abstract hardware interfaces
+- On-demand access
+- GitOps benches
 -->
 
 ---
@@ -79,7 +80,10 @@ layout: default
 </div>
 
 <!--
-- Python drivers
-- Interactive CLI
-- Cluster coordination
+- Python hardware abstraction
+- Automate tests
+- Local CLI
+- Interactive debugging
+- Coordinate access
+- Reach remote boards
 -->

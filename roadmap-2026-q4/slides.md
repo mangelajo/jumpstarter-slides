@@ -54,8 +54,12 @@ layout: default
 <p class="text-base opacity-80 mt-8">~3,800 commits, 60+ driver packages, a bus factor that has moved from one person to roughly four.</p>
 
 <!--
-- Build foundations
-- Harden service
+- 2024 foundations
+- 2025 hardening
+- 2026 platform
+- Commit growth
+- Driver packages
+- More maintainers
 -->
 
 ---
@@ -125,9 +129,65 @@ layout: default
 <p class="text-xs opacity-50 mt-6">(1) experimental / needs work - 54 driver packages</p>
 
 <!--
-- Automotive protocols
-- Mobile targets
-- MCU probes
+- Auto drivers
+- CAN
+- DoIP
+- UDS (CAN/DoIP)
+- SOME/IP
+- XCP
+- OBD-II
+- DDS
+- RideSX
+- Flashers
+- Mobile drivers
+- ADB
+- Cuttlefish
+- Android emulator
+- Corellium
+- Netsim
+- BLE
+- BT Peer
+- MCU drivers
+- Renode
+- Probe-RS
+- ESP32
+- Pi Pico
+- ST-LINK MSD
+- U-Boot
+- Virtual drivers
+- QEMU
+- KubeVirt
+- VNC
+- Bench drivers
+- Power
+- gpiod
+- Yepkit
+- DUT Link
+- Energenie PDU
+- Tasmota
+- HTTP Power
+- Noyito Relay
+- OpenDAL
+- SD Wire
+- iSCSI
+- uStreamer
+- Video
+- NanoKVM-USB
+- Sigrok
+- Shell
+- SSH Mount
+- TMT
+- mitmproxy
+- SSH
+- SSH MITM
+- DUT Network
+- SNMP
+- TFTP
+- HTTP
+- Network
+- PySerial
+- Experimental Corellium
+- 54 driver packages
 -->
 
 ---
@@ -178,8 +238,13 @@ layout: default
 <p class="text-xs opacity-50 mt-3">(1) experimental / needs work, iOS virtual targets under development</p>
 
 <!--
-- Emulate boards
-- Pool virtual machines
+- QEMU emulation
+- KubeVirt pools
+- Renode microcontrollers
+- Cuttlefish Android
+- Corellium experimental
+- Android emulator
+- QNX development
 -->
 ---
 layout: default
@@ -230,8 +295,26 @@ layout: default
 </div>
 
 <!--
+- 0.10 virtual targets
 - Virtual provisioners
-- Lease sharing
+- Telemetry service
+- Share leases
+- Eight driver packages
+- CLI management commands
+- Device-code login
+- 0.11 hardening
+- Multi-exporter leases
+- Inter-exporter forwarding
+- Shorter network path
+- Exporter lifecycle
+- Driver metrics
+- Lease locking
+- Generic Fastboot
+- 0.12 Rust core
+- Shared Rust engine
+- Opt-in Rust CLI
+- Lease templates
+- FlightCTL integration
 -->
 
 ---
@@ -296,8 +379,23 @@ layout: default
 </div>
 
 <!--
-- Fleet management
-- Lab monitoring
+- Productize lab-config
+- Manage via RHEM
+- Lab smoke tests
+- Limit driver access
+- Client label policies
+- MCP stream controls
+- Administrator dashboard
+- User device controls
+- Lease wait times
+- Queue depth
+- Denied leases
+- Active utilization
+- Per-client hours
+- Flash throughput
+- Flaky boards
+- Host metrics
+- Trace agent queries
 -->
 
 ---
@@ -326,8 +424,12 @@ layout: default
 </div>
 
 <!--
-- Account usage
-- Limit concurrency
+- Team billing
+- Concurrency quotas
+- Reclaim idle leases
+- Platform notifications
+- Offline exporters
+- Long-running leases
 -->
 
 ---

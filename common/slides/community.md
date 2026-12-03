@@ -25,6 +25,7 @@ class: text-center
 </div>
 
 <!--
+- Read docs
 - Browse GitHub
 - Join Matrix
 -->
@@ -46,5 +47,6 @@ class: text-center
 
 <!--
 - Invite questions
-- Share feedback
+- Project website
+- GitHub repository
 -->

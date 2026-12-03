@@ -125,6 +125,8 @@ flowchart TD
 </div>
 
 <!--
-- QEMU development
-- Hardware CI
+- Local development
+- Remote development
+- Remote CI
+- Local CI
 -->
