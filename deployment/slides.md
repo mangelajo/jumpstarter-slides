@@ -23,6 +23,11 @@ mdc: true
   </div>
 </div>
 
+<!--
+- Developer bench
+- Shared lab
+-->
+
 ---
 layout: default
 ---
@@ -90,6 +95,12 @@ layout: default
 
 </div>
 
+<!--
+- Compare modes
+- Deploy service
+- Connect exporters
+-->
+
 ---
 layout: default
 ---
@@ -143,6 +154,12 @@ graph TD
 </div>
 
 <div class="absolute bottom-4 left-14 text-xs opacity-60">Source: <a href="https://jumpstarter.dev/main/getting-started/guides/setup/index.html">Setup guides</a></div>
+
+<!--
+- Local bench
+- Direct connection
+- Distributed lab
+-->
 
 ---
 layout: two-cols-header
@@ -213,6 +230,11 @@ flowchart LR
 
 <p class="text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/introduction/service.html">Service</a> · <a href="https://jumpstarter.dev/main/getting-started/guides/setup/distributed-mode.html">Distributed mode</a></p>
 
+<!--
+- Controller grants leases
+- Router tunnels traffic
+-->
+
 ---
 layout: default
 ---
@@ -258,6 +280,12 @@ Distributed mode needs working clients, a **service**, the **exporter fleet**, a
 
 </div>
 
+<!--
+- Run service
+- Manage exporters
+- Monitor health
+-->
+
 ---
 layout: default
 ---
@@ -274,6 +302,11 @@ Cluster services run in ROSA, us-east.
   <img src="/images/20261015_102947.jpg" alt="Wire rack with development boards and dense cabling" class="w-full h-72 object-cover rounded-lg shadow" />
   <img src="/images/20261015_103122.jpg" alt="AA3 rack with boards and ESD attention sign" class="w-full h-72 object-cover rounded-lg shadow" />
 </div>
+
+<!--
+- Sixty devices
+- Live migration
+-->
 
 ---
 layout: default
@@ -325,6 +358,11 @@ layout: default
 
 
 </div>
+
+<!--
+- Compare installs
+- Operator benefits
+-->
 
 ---
 layout: two-cols-header
@@ -411,6 +449,11 @@ flowchart LR
 
 <p class="text-xs opacity-60">Source: <a href="https://jumpstarter.dev/main/getting-started/installation/service/production.html">Production installation</a></p>
 
+<!--
+- Declare desired state
+- Operator reconciles
+-->
+
 ---
 layout: two-cols-header
 layoutClass: gap-x-8
@@ -458,6 +501,11 @@ class: text-sm
   * **K8s**: The Jumpstarter Operator Hub (https://operatorhub.io/operator/jumpstarter-operator)
 
   * **Release yaml** https://github.com/jumpstarter-dev/jumpstarter/releases/download/v0.9.0/operator-installer.yaml
+
+<!--
+- Prepare DNS
+- Install operator
+-->
 
 ---
 layout: two-cols-header
@@ -525,6 +573,11 @@ spec:
 
 </div>
 
+<!--
+- Create namespace
+- Apply resource
+-->
+
 ---
 layout: default
 ---
@@ -557,6 +610,11 @@ flowchart LR
 ```
 
 </div>
+
+<!--
+- Commit manifests
+- ArgoCD syncs
+-->
 
 
 
@@ -592,6 +650,12 @@ Jumpstarter is very minimalistic in terms of networking requirements for clients
 </div>
 
 <div class="absolute bottom-4 left-14 text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/getting-started/installation/service/production.html">Production networking</a> · <a href="https://jumpstarter.dev/main/introduction/service.html">Service/router architecture</a></div>
+
+<!--
+- Resolve DNS
+- Route HTTP/2
+- Terminate TLS
+-->
 
 ---
 layout: two-cols-header
@@ -637,6 +701,11 @@ Clients and exporters use TLS to authenticate the controller, router and telemet
 
 <p class="text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/getting-started/configuration/authentication.html">Authentication</a> · <a href="https://jumpstarter.dev/main/getting-started/configuration/files.html">Client config</a> · <a href="https://jumpstarter.dev/main/getting-started/installation/service/production.html#cert-manager">cert-manager integration</a></p>
 
+<!--
+- Authenticate clients
+- Authorize access
+-->
+
 ---
 layout: two-cols-header
 layoutClass: gap-x-8
@@ -679,6 +748,11 @@ Direct: hooks run at exporter startup/shutdown, **not per connection**.
 
 <p class="text-xs opacity-60">Sources: <a href="https://jumpstarter.dev/main/introduction/exporters.html">Exporters</a> · <a href="https://jumpstarter.dev/main/introduction/hooks.html">Hooks</a> · <a href="https://jumpstarter.dev/main/getting-started/configuration/files.html">Service/Quadlet configuration</a> · <a href="https://jumpstarter.dev/main/getting-started/guides/setup/direct-mode.html">Direct lifecycle</a></p>
 
+<!--
+- Place hosts nearby
+- Connect boards
+-->
+
 ---
 layout: default
 ---
@@ -720,6 +794,11 @@ flowchart LR
 ```
 
 </div>
+
+<!--
+- Track configuration
+- Deploy via SSH
+-->
 
 
 ---
@@ -764,6 +843,11 @@ flowchart LR
 
 </div>
 
+<!--
+- Manage fleets
+- Roll out updates
+-->
+
 ---
 layout: two-cols-header
 layoutClass: gap-x-8
@@ -796,6 +880,12 @@ jmp version
 ::bottom::
 
 <p class="text-xs opacity-60">Source: <a href="https://jumpstarter.dev/main/getting-started/installation/packages.html">Package installation</a> — release and main package indexes are separate; choose a compatible client/service version.</p>
+
+<!--
+- Create environment
+- Install CLI
+- Check version
+-->
 
 ---
 src: ./community.md

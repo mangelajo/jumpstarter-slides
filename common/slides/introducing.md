@@ -7,6 +7,11 @@ class: text-center
 
 # Introducing Jumpstarter
 
+<!--
+- Meet Jumpstarter
+- Automate hardware
+-->
+
 ---
 layout: default
 ---
@@ -30,6 +35,11 @@ Jumpstarter is a cloud native Hardware-in-the-Loop testing framework for buildin
 </v-clicks>
 
 </div>
+
+<!--
+- Secure access
+- Shared devices
+-->
 
 ---
 layout: default
@@ -67,3 +77,9 @@ layout: default
 </div>
 
 </div>
+
+<!--
+- Python drivers
+- Interactive CLI
+- Cluster coordination
+-->

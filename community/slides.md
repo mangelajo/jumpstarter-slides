@@ -20,6 +20,11 @@ mdc: true
   </div>
 </div>
 
+<!--
+- Remote hardware
+- Shared test benches
+-->
+
 ---
 src: ../common/slides/challenges.md
 ---

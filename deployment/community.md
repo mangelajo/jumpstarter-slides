@@ -24,6 +24,11 @@ class: text-center
 
 </div>
 
+<!--
+- Browse GitHub
+- Join Matrix
+-->
+
 ---
 layout: center
 class: text-center
@@ -40,3 +45,8 @@ class: text-center
 </div>
 
 <p class="mt-6 text-lg">Miguel Ángel Ajo Pelayo · <a class="underline" href="mailto:majopela@redhat.com">majopela@redhat.com</a></p>
+
+<!--
+- Invite questions
+- Share feedback
+-->

@@ -23,6 +23,11 @@ Hardware-in-the-Loop (HiL) is a testing method where physical hardware component
   <img src="/images/hil-illustration.png" class="max-h-80" />
 </div>
 
+<!--
+- Real hardware
+- Simulated surroundings
+-->
+
 ---
 layout: default
 ---
@@ -72,3 +77,8 @@ layout: default
 </div>
 
 </div>
+
+<!--
+- Closed toolchains
+- Open alternatives
+-->

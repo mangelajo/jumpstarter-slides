@@ -24,6 +24,11 @@ Run with: `jmp shell -l board=rcar-s4 -- python example.py`
 
 </div>
 
+<!--
+- Flash image
+- Capture snapshots
+-->
+
 ---
 layout: default
 ---
@@ -52,6 +57,11 @@ class TestExample(JumpstarterTest):
             console.sendline("ls /dev/nv*")
             console.expect("/dev/nvhost-gpu")
 ```
+
+<!--
+- Watch serial
+- Check login
+-->
 
 ---
 layout: two-cols
@@ -100,3 +110,8 @@ export:
 </v-clicks>
 
 </div>
+
+<!--
+- Declare interfaces
+- Configure drivers
+-->

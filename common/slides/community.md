@@ -24,6 +24,11 @@ class: text-center
 
 </div>
 
+<!--
+- Browse GitHub
+- Join Matrix
+-->
+
 ---
 layout: center
 class: text-center
@@ -38,3 +43,8 @@ class: text-center
 [jumpstarter.dev](https://jumpstarter.dev) | [github.com/jumpstarter-dev](https://github.com/jumpstarter-dev)
 
 </div>
+
+<!--
+- Invite questions
+- Share feedback
+-->

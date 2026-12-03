@@ -11,6 +11,11 @@ class: text-center
 
 </div>
 
+<!--
+- Start demo
+- Show board
+-->
+
 ---
 layout: default
 ---
@@ -57,3 +62,8 @@ Commands:
 </div>
 
 </div>
+
+<!--
+- Request lease
+- Explore commands
+-->

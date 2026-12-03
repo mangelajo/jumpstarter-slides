@@ -46,6 +46,11 @@ flowchart TD
 
 </div>
 
+<!--
+- Local bench
+- Distributed lab
+-->
+
 ---
 layout: default
 ---
@@ -118,3 +123,8 @@ flowchart TD
 </div>
 
 </div>
+
+<!--
+- QEMU development
+- Hardware CI
+-->

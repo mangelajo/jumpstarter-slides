@@ -20,6 +20,11 @@ mdc: true
   Build on OpenShift. Flash a leased board. Test what boots.
 </div>
 
+<!--
+- Build images
+- Test hardware
+-->
+
 ---
 layout: two-cols-header
 layoutClass: gap-x-10
@@ -44,7 +49,8 @@ layoutClass: gap-x-10
 - Lets a test suite use those same interfaces for hardware-in-the-loop checks.
 
 <!--
-The operator does not replace Jumpstarter, and a successful build or flash is not a hardware test result.
+- Operator builds
+- Jumpstarter connects
 -->
 
 ---
@@ -67,6 +73,11 @@ The operator’s Build API creates an `ImageBuild` from the `caib` request. The 
 Record the source revision, target, and artifact digest so a failed run can be reproduced against the same input.
 
 <!--
+- Manifest contents
+- Disk versus container
+
+<details><summary>Demo reference</summary>
+
 **Example 1 — a boot demo.** Save this as `manifest.aib.yml`. The manifest describes the OS contents; we choose the hardware and output format at build time.
 
 ```yaml
@@ -99,6 +110,8 @@ auth:
     PermitRootLogin: true
     PasswordAuthentication: false
 ```
+
+</details>
 -->
 
 ---
@@ -134,6 +147,11 @@ flowchart LR
 </div>
 
 <!--
+- ImageBuild resource
+- Registry handoff
+
+<details><summary>Demo reference</summary>
+
 This is workflow order, not a network diagram. The flash job uses Jumpstarter to reach the exporter. A target can map to an exporter selector and a board-specific flash command in OperatorConfig.
 
 **Build before reserving a board.** From the directory containing the manifest, use a `caib` version matching the operator, a configured Build API connection, and registry push access. Keep this shell open for the flash step.
@@ -145,6 +163,8 @@ caib image build-dev manifest.aib.yml \
 ```
 
 Point to the two ends of the diagram: the output here is a disk in Quay. No board is needed until the next step.
+
+</details>
 -->
 
 ---
@@ -155,6 +175,11 @@ Point to the two ends of the diagram: the output here is a disk in Quay. No boar
 2. **Resolve the exporter.** `--target` needs an operator target mapping. If there’s no mapping, pass `--exporter` with the board’s label selector.
 3. **Reserve the device.** Let the flash job request a lease. Copy the ID from its log to reconnect to that same board while the lease is active.
 4. **Run the flash job.** It pulls the disk artifact and uses Jumpstarter to reach the exporter, which controls the attached board.
+
+<!--
+- Match labels
+- Reserve board
+-->
 
 ---
 
@@ -175,6 +200,11 @@ CLIENT="$HOME/.config/jumpstarter/clients/majopela.yaml"
 jmp get exporters --client-config "$CLIENT" -l "$SELECTOR" --with status,leases
 ```
 
+<!--
+- Publish disk
+- List exporters
+-->
+
 ---
 
 # Demo 2 · Flash a matching R-Car S4
@@ -191,6 +221,11 @@ caib image flash "$DISK" --client "$CLIENT" --exporter "$SELECTOR" \
 - Wait for `Flash completed successfully!` before powering the board back on.
 
 <!--
+- Flash storage
+- Copy lease ID
+
+<details><summary>Demo reference</summary>
+
 This command is for the CLI where `caib image flash --help` describes `--lease` as a duration (HH:MM:SS). If it describes an existing lease name instead, reserve a board first and pass that ID:
 
 ```bash
@@ -198,6 +233,8 @@ LEASE_ID=$(jmp create lease --client-config "$CLIENT" -l "$SELECTOR" --duration 
 caib image flash "$DISK" --client "$CLIENT" --exporter "$SELECTOR" \
   --lease "${LEASE_ID:?Set an active lease ID}" --follow
 ```
+
+</details>
 -->
 
 ---
@@ -220,6 +257,11 @@ j power on & j serial console
 
 Watch for **U-Boot → Automotive Stream Distribution 10 → `localhost login:`**. Press **Ctrl+B three times** to return to the Jumpstarter shell.
 
+<!--
+- Reuse lease
+- Watch serial
+-->
+
 ---
 
 # Demo 4 · Inspect the board over SSH
@@ -240,6 +282,11 @@ j ssh cat /proc/cpuinfo
 ```
 
 Point out `aarch64` and `PREEMPT_RT` in the kernel banner, and processors `0` through `7` in the CPU listing.
+
+<!--
+- Open SSH
+- Inspect CPU
+-->
 
 ---
 
@@ -263,6 +310,11 @@ exit
 jmp delete lease --client-config "$CLIENT" "$LEASE_ID"
 ```
 
+<!--
+- Mount root
+- Release lease
+-->
+
 ---
 
 # Deploy an app without reflashing the OS
@@ -280,6 +332,11 @@ caib workspace deploy my-app \
 <div class="mt-6 rounded-lg border-l-4 border-[#a16207] bg-[#fff4cf] p-4">
   <strong>Before you deploy:</strong> the board must be booted and SSH must work.
 </div>
+
+<!--
+- Reuse workspace
+- Copy app
+-->
 
 ---
 
@@ -303,7 +360,9 @@ caib workspace deploy my-app \
 The operator builds the image, Jumpstarter provides hardware access, and **your test suite decides whether it passes**.
 
 <!--
-Use the three demo milestones as separate checks: final flash status, serial login prompt, and a command returning over SSH. If showing the workspace extension, clean up with `caib workspace delete my-app` before releasing the lease.
+- Flash status
+- Boot prompt
+- SSH response
 -->
 
 ---
@@ -320,3 +379,8 @@ Build an image → flash the board → capture a boot result.
   <a href="https://github.com/centos-automotive-suite/automotive-dev-operator/blob/main/cmd/caib/README.md">caib command reference</a>
   <a href="https://jumpstarter.dev/">Jumpstarter docs</a>
 </div>
+
+<!--
+- Choose one board
+- Try one image
+-->

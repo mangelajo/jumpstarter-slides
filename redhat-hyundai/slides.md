@@ -30,6 +30,11 @@ mdc: true
   </div>
 </div>
 
+<!--
+- Automotive testing
+- Shared test benches
+-->
+
 ---
 src: ../common/slides/challenges.md
 ---

@@ -32,6 +32,11 @@ layout: default
 
 </div>
 
+<!--
+- Export hardware
+- Lease access
+-->
+
 ---
 layout: default
 ---
@@ -60,6 +65,11 @@ layout: default
 </div>
 
 </div>
+
+<!--
+- Single replies
+- Streaming data
+-->
 
 ---
 layout: default
@@ -90,3 +100,8 @@ layout: default
 </div>
 
 </div>
+
+<!--
+- Extend drivers
+- Remote access
+-->

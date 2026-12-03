@@ -21,6 +21,11 @@ mdc: true
   </div>
 </div>
 
+<!--
+- Project milestones
+- Next priorities
+-->
+
 ---
 layout: default
 ---
@@ -47,6 +52,11 @@ layout: default
 </div>
 
 <p class="text-base opacity-80 mt-8">~3,800 commits, 60+ driver packages, a bus factor that has moved from one person to roughly four.</p>
+
+<!--
+- Build foundations
+- Harden service
+-->
 
 ---
 layout: default
@@ -114,6 +124,12 @@ layout: default
 
 <p class="text-xs opacity-50 mt-6">(1) experimental / needs work - 54 driver packages</p>
 
+<!--
+- Automotive protocols
+- Mobile targets
+- MCU probes
+-->
+
 ---
 layout: default
 ---
@@ -160,6 +176,11 @@ layout: default
 </div>
 
 <p class="text-xs opacity-50 mt-3">(1) experimental / needs work, iOS virtual targets under development</p>
+
+<!--
+- Emulate boards
+- Pool virtual machines
+-->
 ---
 layout: default
 ---
@@ -207,6 +228,11 @@ layout: default
 </div>
 
 </div>
+
+<!--
+- Virtual provisioners
+- Lease sharing
+-->
 
 ---
 layout: default
@@ -269,6 +295,11 @@ layout: default
 
 </div>
 
+<!--
+- Fleet management
+- Lab monitoring
+-->
+
 ---
 layout: default
 ---
@@ -293,6 +324,11 @@ layout: default
 </div>
 
 </div>
+
+<!--
+- Account usage
+- Limit concurrency
+-->
 
 ---
 src: ../common/slides/community.md

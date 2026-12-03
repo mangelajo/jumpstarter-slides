@@ -11,6 +11,11 @@ class: text-center
 
 </div>
 
+<!--
+- Desks become labs
+- Manual tests
+-->
+
 ---
 layout: default
 ---
@@ -69,6 +74,11 @@ layout: default
 
 </div>
 
+<!--
+- Scarce boards
+- Scattered hardware
+-->
+
 ---
 layout: center
 ---
@@ -95,3 +105,8 @@ layout: center
 </div>
 
 </div>
+
+<!--
+- Borrow CI practices
+- Test earlier
+-->
