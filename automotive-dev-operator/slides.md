@@ -66,6 +66,35 @@ The operator’s Build API creates an `ImageBuild` from the `caib` request. The 
 
 Record the source revision, target, and artifact digest so a failed run can be reproduced against the same input.
 
+<!--
+**Example 1 — a boot demo.** Save this as `manifest.aib.yml`. The manifest describes the OS contents; we choose the hardware and output format at build time.
+
+```yaml
+name: board-demo
+content:
+  rpms:
+    - iproute
+  add_files:
+    - path: /etc/demo-image
+      text: |
+        R-Car presentation image
+image:
+  image_size: 8 GiB
+```
+
+**Example 2 — prepare for app deployment.** For an SSH-enabled variant, replace the `content` section above with this one. Provision demo login access separately; enabling the service alone does not grant access.
+
+```yaml
+content:
+  rpms:
+    - iproute
+    - openssh-server
+  systemd:
+    enabled_services:
+      - sshd.service
+```
+-->
+
 ---
 
 # From build artifact to leased hardware
@@ -100,6 +129,16 @@ flowchart LR
 
 <!--
 This is workflow order, not a network diagram. The flash job uses Jumpstarter to reach the exporter. A target can map to an exporter selector and a board-specific flash command in OperatorConfig.
+
+**Build before reserving a board.** From the directory containing the manifest, use a `caib` version matching the operator, a configured Build API connection, and registry push access. Keep this shell open for the flash step.
+
+```bash
+DISK="quay.io/mangelajo/automotive-disk:rcar-$(date -u +%Y%m%d-%H%M%S)"
+caib image build-dev manifest.aib.yml \
+  --arch arm64 --target ebbr --format simg --push "$DISK"
+```
+
+Point to the two ends of the diagram: the output here is a disk in Quay. No board is needed until the next step.
 -->
 
 ---
@@ -130,9 +169,23 @@ caib image flash quay.io/myorg/automotive-disk:demo \
 `--follow` streams the flash job log. Add `--flash` to the build command to build and flash in one step.
 
 <!--
-Illustrative commands, not a recorded demo. Adjust the registry, manifest, credentials, target, and exporter selector to your environment, and use a caib release that matches the installed operator.
+**Flash the artifact from slide 4.** With a configured Jumpstarter client, list the matching boards and choose one approved for overwriting. Use its exporter name when prompted.
 
-If the operator has no target mapping for the board, pass --exporter with a label selector instead of --target.
+```bash
+SELECTOR='target=rcar_s4,pool=open'
+jmp get exporters -l "$SELECTOR" --with status,leases
+```
+
+```bash
+read -r -p 'Exporter name: ' BOARD
+LEASE_ID=$(jmp create lease --name "$BOARD" --duration 30m -o name)
+```
+
+Once the lease is active, flash the same disk tag. `--exporter` supplies the selector to the operator; `--lease` tells the job to reuse the reservation on that board. Keep the lease for the boot check.
+
+```bash
+caib image flash "$DISK" --exporter "$SELECTOR" --lease "${LEASE_ID:?Set an active lease ID}" --follow
+```
 -->
 
 ---
@@ -173,6 +226,25 @@ caib workspace deploy my-app \
 </div>
 
 The operator builds the image, Jumpstarter provides hardware access, and **your test suite decides whether it passes**.
+
+<!--
+**Show the boot independently of the flash log.** On the R-Car exporter, open the serial stream first. In a second terminal with the same lease ID, power on the board. Look for the login prompt, then stop the serial stream with Ctrl-C.
+
+```bash
+jmp shell --lease "$LEASE_ID" -- j serial pipe
+```
+
+```bash
+jmp shell --lease "$LEASE_ID" -- j power on
+```
+
+When finished, delete `my-app` if you created it on slide 7, then release the lease you created for this demo.
+
+```bash
+caib workspace delete my-app
+jmp delete lease "$LEASE_ID"
+```
+-->
 
 ---
 layout: center
